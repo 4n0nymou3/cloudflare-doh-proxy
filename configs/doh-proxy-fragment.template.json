@@ -121,7 +121,7 @@
   ],
   "outbounds": [
     {
-      "tag": "tf-v4-mid",
+      "tag": "tf-rec-tcp-a",
       "protocol": "freedom",
       "streamSettings": {
         "finalmask": {
@@ -131,8 +131,170 @@
               "settings": {
                 "packets": "tlshello",
                 "lengths": [
-                  "40-90",
-                  "10-30"
+                  "6",
+                  "99",
+                  "32-64"
+                ],
+                "delays": [
+                  "0"
+                ],
+                "maxSplit": "8"
+              }
+            },
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "lengths": [
+                  "110-140",
+                  "35-55"
+                ],
+                "delays": [
+                  "1-2"
+                ],
+                "maxSplit": "4"
+              }
+            }
+          ]
+        },
+        "sockopt": {
+          "domainStrategy": "UseIP",
+          "happyEyeballs": {
+            "tryDelayMs": 250,
+            "prioritizeIPv6": false,
+            "interleave": 2,
+            "maxConcurrentTry": 4
+          }
+        }
+      }
+    },
+    {
+      "tag": "tf-rec-tcp-b",
+      "protocol": "freedom",
+      "streamSettings": {
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "tlshello",
+                "lengths": [
+                  "5",
+                  "105",
+                  "48-80"
+                ],
+                "delays": [
+                  "0"
+                ],
+                "maxSplit": "7"
+              }
+            },
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "lengths": [
+                  "125-155",
+                  "40-65"
+                ],
+                "delays": [
+                  "1-2"
+                ],
+                "maxSplit": "4"
+              }
+            }
+          ]
+        },
+        "sockopt": {
+          "domainStrategy": "UseIP",
+          "happyEyeballs": {
+            "tryDelayMs": 250,
+            "prioritizeIPv6": false,
+            "interleave": 2,
+            "maxConcurrentTry": 4
+          }
+        }
+      }
+    },
+    {
+      "tag": "tf-tcp-delay",
+      "protocol": "freedom",
+      "streamSettings": {
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "lengths": [
+                  "43"
+                ],
+                "delays": [
+                  "30"
+                ],
+                "maxSplit": "2"
+              }
+            }
+          ]
+        },
+        "sockopt": {
+          "domainStrategy": "UseIP",
+          "happyEyeballs": {
+            "tryDelayMs": 250,
+            "prioritizeIPv6": false,
+            "interleave": 2,
+            "maxConcurrentTry": 4
+          }
+        }
+      }
+    },
+    {
+      "tag": "tf-rec-gap",
+      "protocol": "freedom",
+      "streamSettings": {
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "tlshello",
+                "lengths": [
+                  "5",
+                  "60-100",
+                  "40-80"
+                ],
+                "delays": [
+                  "0",
+                  "5-10"
+                ],
+                "maxSplit": "6"
+              }
+            }
+          ]
+        },
+        "sockopt": {
+          "domainStrategy": "UseIP",
+          "happyEyeballs": {
+            "tryDelayMs": 250,
+            "prioritizeIPv6": false,
+            "interleave": 2,
+            "maxConcurrentTry": 4
+          }
+        }
+      }
+    },
+    {
+      "tag": "tf-rec-mid",
+      "protocol": "freedom",
+      "streamSettings": {
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "tlshello",
+                "lengths": [
+                  "100-200"
                 ],
                 "delays": [
                   "0"
@@ -154,7 +316,7 @@
       }
     },
     {
-      "tag": "tf-v4-big",
+      "tag": "tf-rec-big",
       "protocol": "freedom",
       "streamSettings": {
         "finalmask": {
@@ -164,8 +326,7 @@
               "settings": {
                 "packets": "tlshello",
                 "lengths": [
-                  "40-90",
-                  "100-200"
+                  "120-180"
                 ],
                 "delays": [
                   "0"
@@ -323,8 +484,9 @@
           "tf-"
         ],
         "strategy": {
-          "type": "random"
-        }
+          "type": "leastPing"
+        },
+        "fallbackTag": "tf-rec-tcp-a"
       }
     ],
     "rules": [
@@ -421,6 +583,14 @@
         "outboundTag": "direct"
       }
     ]
+  },
+  "observatory": {
+    "subjectSelector": [
+      "tf-"
+    ],
+    "probeURL": "https://www.youtube.com/generate_204",
+    "probeInterval": "45s",
+    "enableConcurrency": true
   },
   "stats": {},
   "fakedns": [
