@@ -235,6 +235,24 @@
       }
     },
     {
+      "tag": "chain-in",
+      "listen": "127.0.0.1",
+      "port": 10810,
+      "protocol": "socks",
+      "sniffing": {
+        "enabled": false
+      },
+      "settings": {
+        "udp": false
+      },
+      "streamSettings": {
+        "sockopt": {
+          "tcpKeepAliveInterval": 1,
+          "tcpKeepAliveIdle": 11
+        }
+      }
+    },
+    {
       "tag": "tls-decrypt-h11",
       "listen": "127.0.0.1",
       "port": 4431,
@@ -457,7 +475,7 @@
       }
     },
     {
-      "tag": "legacy-k1",
+      "tag": "fb-rec-tcp",
       "protocol": "freedom",
       "streamSettings": {
         "sockopt": {
@@ -476,14 +494,14 @@
               "settings": {
                 "packets": "tlshello",
                 "lengths": [
-                  "0",
-                  "104",
-                  "1"
+                  "6",
+                  "99",
+                  "32-64"
                 ],
                 "delays": [
                   "0"
                 ],
-                "maxSplit": "0"
+                "maxSplit": "8"
               }
             },
             {
@@ -491,13 +509,13 @@
               "settings": {
                 "packets": "1-1",
                 "lengths": [
-                  "114",
-                  "1"
+                  "110-140",
+                  "35-55"
                 ],
                 "delays": [
-                  "1"
+                  "1-2"
                 ],
-                "maxSplit": "11"
+                "maxSplit": "4"
               }
             }
           ]
@@ -539,8 +557,9 @@
               "settings": {
                 "packets": "tlshello",
                 "lengths": [
-                  "40-90",
-                  "1-2"
+                  "6",
+                  "99",
+                  "32-64"
                 ],
                 "delays": [
                   "0"
@@ -572,13 +591,14 @@
               "settings": {
                 "packets": "tlshello",
                 "lengths": [
-                  "40-90",
-                  "1-2"
+                  "6",
+                  "99",
+                  "32-64"
                 ],
                 "delays": [
                   "0"
                 ],
-                "maxSplit": "0"
+                "maxSplit": "8"
               }
             },
             {
@@ -586,12 +606,13 @@
               "settings": {
                 "packets": "1-1",
                 "lengths": [
-                  "60-200"
+                  "110-140",
+                  "35-55"
                 ],
                 "delays": [
-                  "10-20"
+                  "1-2"
                 ],
-                "maxSplit": "8-16"
+                "maxSplit": "4"
               }
             }
           ]
@@ -599,7 +620,55 @@
       }
     },
     {
-      "tag": "tf-v6-tcp-slow",
+      "tag": "tf-v6-rec-tcp-b",
+      "protocol": "freedom",
+      "streamSettings": {
+        "sockopt": {
+          "domainStrategy": "ForceIP",
+          "happyEyeballs": {
+            "tryDelayMs": 300,
+            "prioritizeIPv6": true,
+            "interleave": 4,
+            "maxConcurrentTry": 20
+          }
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "tlshello",
+                "lengths": [
+                  "5",
+                  "105",
+                  "48-80"
+                ],
+                "delays": [
+                  "0"
+                ],
+                "maxSplit": "7"
+              }
+            },
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "lengths": [
+                  "125-155",
+                  "40-65"
+                ],
+                "delays": [
+                  "1-2"
+                ],
+                "maxSplit": "4"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "tf-v6-tcp-delay",
       "protocol": "freedom",
       "streamSettings": {
         "sockopt": {
@@ -618,12 +687,12 @@
               "settings": {
                 "packets": "1-1",
                 "lengths": [
-                  "40-120"
+                  "43"
                 ],
                 "delays": [
-                  "120-300"
+                  "30"
                 ],
-                "maxSplit": "5-8"
+                "maxSplit": "2"
               }
             }
           ]
@@ -711,8 +780,9 @@
               "settings": {
                 "packets": "tlshello",
                 "lengths": [
-                  "40-90",
-                  "1-2"
+                  "6",
+                  "99",
+                  "32-64"
                 ],
                 "delays": [
                   "0"
@@ -744,13 +814,14 @@
               "settings": {
                 "packets": "tlshello",
                 "lengths": [
-                  "40-90",
-                  "1-2"
+                  "6",
+                  "99",
+                  "32-64"
                 ],
                 "delays": [
                   "0"
                 ],
-                "maxSplit": "0"
+                "maxSplit": "8"
               }
             },
             {
@@ -758,12 +829,13 @@
               "settings": {
                 "packets": "1-1",
                 "lengths": [
-                  "60-200"
+                  "110-140",
+                  "35-55"
                 ],
                 "delays": [
-                  "10-20"
+                  "1-2"
                 ],
-                "maxSplit": "8-16"
+                "maxSplit": "4"
               }
             }
           ]
@@ -771,7 +843,55 @@
       }
     },
     {
-      "tag": "tf-v4-tcp-slow",
+      "tag": "tf-v4-rec-tcp-b",
+      "protocol": "freedom",
+      "streamSettings": {
+        "sockopt": {
+          "domainStrategy": "ForceIP",
+          "happyEyeballs": {
+            "tryDelayMs": 300,
+            "prioritizeIPv6": false,
+            "interleave": 4,
+            "maxConcurrentTry": 20
+          }
+        },
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "tlshello",
+                "lengths": [
+                  "5",
+                  "105",
+                  "48-80"
+                ],
+                "delays": [
+                  "0"
+                ],
+                "maxSplit": "7"
+              }
+            },
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1-1",
+                "lengths": [
+                  "125-155",
+                  "40-65"
+                ],
+                "delays": [
+                  "1-2"
+                ],
+                "maxSplit": "4"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tag": "tf-v4-tcp-delay",
       "protocol": "freedom",
       "streamSettings": {
         "sockopt": {
@@ -790,12 +910,12 @@
               "settings": {
                 "packets": "1-1",
                 "lengths": [
-                  "40-120"
+                  "43"
                 ],
                 "delays": [
-                  "120-300"
+                  "30"
                 ],
-                "maxSplit": "5-8"
+                "maxSplit": "2"
               }
             }
           ]
@@ -872,7 +992,7 @@
       "connectivity": "",
       "interval": "60s",
       "sampling": 2,
-      "timeout": "14s",
+      "timeout": "8s",
       "httpMethod": "GET"
     }
   },
@@ -888,6 +1008,12 @@
         "domain": [
           "geosite:category-ads-all"
         ]
+      },
+      {
+        "inboundTag": [
+          "chain-in"
+        ],
+        "outboundTag": "direct"
       },
       {
         "inboundTag": [
@@ -1113,7 +1239,7 @@
           "type": "leastLoad",
           "settings": {
             "expected": 1,
-            "maxRTT": "14s",
+            "maxRTT": "8s",
             "tolerance": 0.5,
             "costs": [
               {
@@ -1133,7 +1259,12 @@
               },
               {
                 "regexp": true,
-                "match": "-tcp-slow$",
+                "match": "-rec-tcp-b$",
+                "value": 36
+              },
+              {
+                "regexp": true,
+                "match": "-tcp-delay$",
                 "value": 49
               },
               {
@@ -1144,7 +1275,7 @@
             ]
           }
         },
-        "fallbackTag": "legacy-k1"
+        "fallbackTag": "fb-rec-tcp"
       },
       {
         "tag": "gpool",
@@ -1155,7 +1286,7 @@
           "type": "leastLoad",
           "settings": {
             "expected": 1,
-            "maxRTT": "14s",
+            "maxRTT": "8s",
             "tolerance": 0.5,
             "costs": [
               {
@@ -1175,7 +1306,12 @@
               },
               {
                 "regexp": true,
-                "match": "-tcp-slow$",
+                "match": "-rec-tcp-b$",
+                "value": 36
+              },
+              {
+                "regexp": true,
+                "match": "-tcp-delay$",
                 "value": 49
               },
               {
