@@ -14,7 +14,7 @@ const REQUIRED_DOH_ENTRY = {
 };
 
 const REQUIRED_REMARKS = "🛡️ DoH Proxy Pro + Fragment";
-const DEFAULT_VERSION_MIN = "26.10.29";
+const DEFAULT_VERSION_MIN = "26.12.22";
 
 const PERSONAL_HOST_SOURCE =
   "(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+(?:workers|pages)\\.dev";
@@ -507,6 +507,61 @@ function renameRoutingTags(config, renamedTags) {
   }
 }
 
+function migrateOutbounds(config) {
+  if (!Array.isArray(config.outbounds)) {
+    return;
+  }
+
+  for (const outbound of config.outbounds) {
+    if (!isPlainObject(outbound)) {
+      continue;
+    }
+
+    const protocol = String(outbound.protocol || "").toLowerCase();
+    const settings = isPlainObject(outbound.settings) ? outbound.settings : {};
+
+    if (protocol === "blackhole" || protocol === "block") {
+      const rule = { action: "block", delay: "0", logLevel: "none" };
+
+      if (isPlainObject(settings.response)) {
+        const reply = { ...settings.response };
+
+        if (!reply.type) {
+          reply.type = "none";
+        }
+
+        rule.reply = reply;
+      }
+
+      outbound.protocol = "freedom";
+      outbound.settings = { firewall: [rule] };
+      continue;
+    }
+
+    if (protocol === "socks" || protocol === "http") {
+      if (!Array.isArray(settings.servers)) {
+        continue;
+      }
+
+      const [server] = settings.servers;
+
+      if (
+        settings.servers.length !== 1 ||
+        !isPlainObject(server) ||
+        (Array.isArray(server.users) && server.users.length > 1)
+      ) {
+        fail(`outbound ${outbound.tag} دارای قالب قدیمی servers است و خودکار قابل تبدیل نیست.`);
+      }
+
+      const { servers, ...otherSettings } = settings;
+      const { users, ...endpoint } = server;
+      const user = Array.isArray(users) && isPlainObject(users[0]) ? users[0] : {};
+
+      outbound.settings = { ...otherSettings, ...endpoint, ...user };
+    }
+  }
+}
+
 function parseVersion(value) {
   if (
     typeof value !== "string" ||
@@ -750,6 +805,7 @@ function buildFinalConfig(candidateParsed, baseParsed) {
   const renamedTags = enforceDohEntry(replaced);
   renameRoutingTags(replaced, renamedTags);
   alignDohRouting(replaced);
+  migrateOutbounds(replaced);
 
   const rest = {};
 
