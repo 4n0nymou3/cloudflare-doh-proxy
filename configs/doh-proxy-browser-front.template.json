@@ -1,7 +1,7 @@
 {
   "remarks": "🛡️ DoH Proxy Pro + Browser Front",
   "version": {
-    "min": "26.10.31"
+    "min": "26.12.22"
   },
   "log": {
     "loglevel": "warning",
@@ -317,7 +317,16 @@
   "outbounds": [
     {
       "tag": "block",
-      "protocol": "blackhole"
+      "protocol": "freedom",
+      "settings": {
+        "firewall": [
+          {
+            "action": "block",
+            "delay": "0",
+            "logLevel": "none"
+          }
+        ]
+      }
     },
     {
       "tag": "direct",
