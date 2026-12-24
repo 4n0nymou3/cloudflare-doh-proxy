@@ -34,7 +34,15 @@
       "cloudflare-dns.com": "challenges.cloudflare.com",
       "dns.redirect": [
         "1.1.1.1",
-        "1.0.0.1"
+        "1.0.0.1",
+        "2606:4700:4700::1111",
+        "2606:4700:4700::1001"
+      ],
+      "dns.redirect.google": [
+        "8.8.8.8",
+        "8.8.4.4",
+        "2001:4860:4860::8888",
+        "2001:4860:4860::8844"
       ],
       "${workerHost}": "challenges.cloudflare.com"
     },
@@ -136,6 +144,11 @@
       {
         "tag": "no-filter-dns",
         "address": "h2c://1.1.1.1/dns-query",
+        "timeoutMs": 6000
+      },
+      {
+        "tag": "no-filter-dns-google",
+        "address": "h2c://8.8.8.8/dns-query",
         "timeoutMs": 6000
       },
       {
@@ -394,6 +407,33 @@
           "verifyPeerCertByName": "fromMitM,www.microsoft.com,www.google.com,dns.google,cloudflare-dns.com,one.one.one.one",
           "alpn": [
             "fromMitM"
+          ],
+          "fingerprint": "chrome"
+        },
+        "sockopt": {
+          "domainStrategy": "ForceIP",
+          "happyEyeballs": {
+            "tryDelayMs": 300,
+            "prioritizeIPv6": false,
+            "interleave": 2,
+            "maxConcurrentTry": 20
+          }
+        }
+      }
+    },
+    {
+      "tag": "tls-repack-dns-google",
+      "protocol": "freedom",
+      "settings": {
+        "redirect": "dns.redirect.google:443"
+      },
+      "streamSettings": {
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "www.google.com",
+          "verifyPeerCertByName": "dns.google",
+          "alpn": [
+            "h2"
           ],
           "fingerprint": "chrome"
         },
@@ -1045,6 +1085,12 @@
           "no-filter-dns"
         ],
         "outboundTag": "tls-repack-dns"
+      },
+      {
+        "inboundTag": [
+          "no-filter-dns-google"
+        ],
+        "outboundTag": "tls-repack-dns-google"
       },
       {
         "domain": [
