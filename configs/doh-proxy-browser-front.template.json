@@ -1073,6 +1073,12 @@
     "domainStrategy": "IPOnDemand",
     "rules": [
       {
+        "inboundTag": [
+          "chain-in"
+        ],
+        "outboundTag": "direct"
+      },
+      {
         "port": 53,
         "outboundTag": "dns-out"
       },
@@ -1081,12 +1087,6 @@
         "domain": [
           "geosite:category-ads-all"
         ]
-      },
-      {
-        "inboundTag": [
-          "chain-in"
-        ],
-        "outboundTag": "direct"
       },
       {
         "inboundTag": [
