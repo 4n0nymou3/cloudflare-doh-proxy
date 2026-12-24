@@ -276,6 +276,18 @@
         "followRedirect": true
       },
       "streamSettings": {
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1000000000",
+                "length": "16384",
+                "delay": "0"
+              }
+            }
+          ]
+        },
         "security": "tls",
         "tlsSettings": {
           "alpn": [
@@ -306,6 +318,18 @@
         "followRedirect": true
       },
       "streamSettings": {
+        "finalmask": {
+          "tcp": [
+            {
+              "type": "fragment",
+              "settings": {
+                "packets": "1000000000",
+                "length": "16384",
+                "delay": "0"
+              }
+            }
+          ]
+        },
         "security": "tls",
         "tlsSettings": {
           "alpn": [
