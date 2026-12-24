@@ -1,7 +1,7 @@
 {
   "remarks": "🛡️ DoH Proxy Pro + Fragment",
   "version": {
-    "min": "26.10.29"
+    "min": "26.12.22"
   },
   "log": {
     "loglevel": "warning"
@@ -445,12 +445,8 @@
       "tag": "loop",
       "protocol": "socks",
       "settings": {
-        "servers": [
-          {
-            "address": "127.0.0.1",
-            "port": 10810
-          }
-        ]
+        "address": "127.0.0.1",
+        "port": 10810
       }
     },
     {
@@ -466,11 +462,18 @@
       }
     },
     {
-      "protocol": "blackhole",
+      "protocol": "freedom",
       "settings": {
-        "response": {
-          "type": "http"
-        }
+        "firewall": [
+          {
+            "action": "block",
+            "delay": "0",
+            "logLevel": "none",
+            "reply": {
+              "type": "http"
+            }
+          }
+        ]
       },
       "tag": "block"
     }
